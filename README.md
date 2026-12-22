@@ -1,7 +1,7 @@
 # win-tidy
 
 Windows'ta **neyin yer kapladığını** ve **açılışta neyin çalıştığını** gösteren küçük bir araç.
-İlk sürüm salt okunurdur: hiçbir dosyayı silmez, hiçbir ayarı değiştirmez. Ek paket gerektirmez (Python 3.11+).
+`disk` ve `startup` salt okunurdur; `clean` yalnızca onayınızla siler. Ek paket gerektirmez (Python 3.11+).
 
 ## Kullanım
 
@@ -19,6 +19,22 @@ Bir klasör yalnızca işaret dosyası varsa (`package.json`, `pyvenv.cfg`, `pom
 OneDrive'da yalnızca bulutta duran dosyalar diskte yer kaplamadığı halde boyuta dahil görünür.
 
 `startup` Run kayıt anahtarlarını ve Başlangıç klasörlerini listeler.
+
+## Temizlik
+
+```powershell
+python -m wintidy clean --dry-run
+```
+
+```powershell
+python -m wintidy clean
+```
+
+- Yalnızca pip önbelleği, npm önbelleği ve 7 günden eski geçici dosyalar silinebilir. Proje klasörlerine dokunulmaz.
+- Her kategori için ayrı onay istenir; yalnızca `evet` kabul edilir. Onayı atlayan bir seçenek yoktur.
+  Etkileşimli terminal yoksa (betik, zamanlanmış görev) hiçbir şey silinmez.
+- Silme **kalıcıdır**. Silinen dosyaların listesi `%LOCALAPPDATA%\win-tidy\` altına yazılır.
+- Kullanımdaki dosyalar atlanır; sembolik bağ ve junction içine girilmez.
 
 ## Test
 
